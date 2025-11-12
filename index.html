@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اليمامة للطيران والحجز</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: #1a5276;
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .steps-container {
+            padding: 0;
+        }
+        
+        .step {
+            padding: 25px;
+            display: none;
+        }
+        
+        .step.active {
+            display: block;
+        }
+        
+        .step-number {
+            display: inline-block;
+            background: #1a5276;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        h2 {
+            color: #1a5276;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 0.9rem;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e8e8e8;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            background: #f8f9fa;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #1a5276;
+            background: white;
+        }
+        
+        button {
+            background: #1a5276;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        button:hover {
+            background: #154360;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 82, 118, 0.3);
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+        
+        .navigation-buttons button {
+            flex: 1;
+        }
+        
+        .confirmation {
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .confirmation h2 {
+            color: #27ae60;
+        }
+        
+        .booking-ref {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #1a5276;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 2px solid #1a5276;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            background: #fde8e6;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+            display: none;
+            border: 1px solid #e74c3c;
+        }
+        
+        .passenger-form {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #e8e8e8;
+        }
+        
+        .passenger-form h3 {
+            color: #1a5276;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        
+        hr {
+            border: none;
+            border-top: 2px solid #e8e8e8;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>اليمامة للطيران والحجز</h1>
+            <div class="subtitle">الخطوات العامة للحجز</div>
+        </header>
+        
+        <form id="bookingForm" action="https://formspree.io/f/YOUR_UNIQUE_CODE" method="POST">
+        <div class="steps-container">
+            <div class="step active" id="step1">
+                <div class="step-number">1</div>
+                <h2>بيانات الرحلة</h2>
+                <p style="margin-bottom: 20px; color: #666;">حدد بيانات الرحلة الخاصة بك</p>
+                
+                <div class="form-group">
+                    <label for="departure">مكان المغادرة:</label>
+                    <select id="departure" name="Departure_City" required>
+                        <option value="">اختر مدينة المغادرة</option>
+                        <option value="الرياض">الرياض</option>
+                        <option value="جدة">جدة</option>
+                        <option value="مكة المكرمة">مكة المكرمة</option>
+                        <option value="المدينة المنورة">المدينة المنورة</option>
+                        <option value="الدمام">الدمام</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="destination">جهة الوصول:</label>
+                    <select id="destination" name="Destination_City" required>
+                        <option value="">اختر مدينة الوصول</option>
+                        <option value="جدة">جدة</option>
+                        <option value="الرياض">الرياض</option>
+                        <option value="مكة المكرمة">مكة المكرمة</option>
+                        <option value="المدينة المنورة">المدينة المنورة</option>
+                        <option value="الدمام">الدمام</option>
+                        <option value="دبي">دبي</option>
+                        <option value="أبوظبي">أبوظبي</option>
+                        <option value="الدوحة">الدوحة</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="departureDate">تاريخ المغادرة:</label>
+                    <input type="date" id="departureDate" name="Departure_Date" required>
+                </div>
+                
+                <hr>
+                
+                <div class="form-group">
+                    <label for="returnDate">تاريخ العودة (اختياري):</label>
+                    <input type="date" id="returnDate" name="Return_Date">
+                </div>
+                
+                <div class="form-group">
+                    <label for="passengers">عدد المسافرين:</label>
+                    <select id="passengers" name="Number_of_Passengers">
+                        <option value="1">مسافر 1</option>
+                        <option value="2">مسافر 2</option>
+                        <option value="3">مسافر 3</option>
+                        <option value="4">مسافر 4</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="seatClass">نوع المقعد:</label>
+                    <select id="seatClass" name="Seat_Class">
+                        <option value="economy">السياحية</option>
+                        <option value="business">رجال الأعمال</option>
+                        <option value="first">الأولى</option>
+                    </select>
+                </div>
+                
+                <div class="navigation-buttons">
+                    <button type="button" id="nextToStep2">التالي</button>
+                </div>
+            </div>
+            
+            <div class="step" id="step2">
+                <div class="step-number">2</div>
+                <h2>معلومات المسافرين</h2>
+                
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني:</label>
+                    <input type="email" id="email" name="Customer_Email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف:</label>
+                    <input type="tel" id="phone" name="Customer_Phone" required>
+                </div>
+                
+                <div id="passengerForms">
+                    <div class="passenger-form">
+                        <h3>المسافر 1</h3>
+                        <div class="form-group">
+                            <label for="passengerName1">الاسم الكامل:</label>
+                            <input type="text" id="passengerName1" name="Passenger_1_Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="passengerPassport1">رقم الجواز:</label>
+                            <input type="text" id="passengerPassport1" name="Passenger_1_Passport" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="navigation-buttons">
+                    <button type="button" id="backToStep1">السابق</button>
+                    <button type="button" id="nextToStep3">التالي</button>
+                </div>
+            </div>
+            
+            <div class="step" id="step3">
+                <div class="step-number">3</div>
+                <h2>طريقة الدفع</h2>
+                
+                <div class="form-group">
+                    <label>اختر طريقة الدفع:</label>
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
+                        <div style="margin-bottom: 10px;">
+                            <input type="radio" id="creditCard" name="Payment_Method" value="بطاقة ائتمان" checked>
+                            <label for="creditCard" style="display: inline; margin-right: 10px;">بطاقة ائتمان</label>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <input type="radio" id="debitCard" name="Payment_Method" value="بطاقة مدى">
+                            <label for="debitCard" style="display: inline; margin-right: 10px;">بطاقة مدى</label>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <input type="radio" id="applePay" name="Payment_Method" value="Apple Pay">
+                            <label for="applePay" style="display: inline; margin-right: 10px;">Apple Pay</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="mada" name="Payment_Method" value="مدى">
+                            <label for="mada" style="display: inline; margin-right: 10px;">مدى</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cardName">اسم حامل البطاقة:</label>
+                    <input type="text" id="cardName" name="Card_Holder_Name" required>
+                </div>
+                
+                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <div style="flex: 1;">
+                        <label for="expiryDate">تاريخ الانتهاء:</label>
+                        <input type="text" id="expiryDate" name="Expiry_Date" placeholder="MM/YY" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label for="cvv">CVV:</label>
+                        <input type="text" id="cvv" name="CVV" placeholder="XXX" required>
+                    </div>
+                </div>
+                
+                <div class="navigation-buttons">
+                    <button type="button" id="backToStep2">السابق</button>
+                    <button type="submit" id="confirmBooking">تأكيد الحجز والإرسال</button> 
+                </div>
+            </div>
+            
+            <div class="step" id="step4">
+                <div class="step-number">4</div>
+                <h2 style="color: #27ae60;">تم تأكيد حجزك بنجاح!</h2>
+                
+                <div class="booking-ref">
+                    رقم الحجز: <span id="bookingReference">YA-2024-XXXXXX</span>
+                </div>
+                
+                <p>تم إرسال تذكرة وهمية وتفاصيل الحجز إلى بريدك الإلكتروني (لغرض العرض).</p>
+                <p style="margin-top: 15px; color: #666;">يرجى الاحتفاظ برقم الحجز للرجوع إليه عند الحاجة.</p>
+                
+                <button type="button" id="newBooking" style="margin-top: 20px;">حجز جديد</button>
+            </div>
+        </div>
+        </form>
+        
+        <div class="error-message" id="errorMessage"></div>
+        
+    </div>
+
+    <script>
+        // العناصر الرئيسية
+        const steps = document.querySelectorAll('.step');
+        const errorMessage = document.getElementById('errorMessage');
+        const bookingForm = document.getElementById('bookingForm'); 
+        
+        // إرسال بيانات الحجز إلى Formspree بعد التحقق
+        bookingForm.addEventListener('submit', async function(e) {
+            // هذا الجزء فقط للتحقق من حقول الدفع قبل الإرسال الفعلي لـ Formspree
+            if (!(document.getElementById('cardName').value && 
+                document.getElementById('expiryDate').value && 
+                document.getElementById('cvv').value)) {
+                e.preventDefault(); // منع الإرسال
+                showError('يرجى ملء جميع معلومات الدفع');
+                return;
+            }
+            
+            // 1. توليد رقم الحجز وإضافته للبيانات المرسلة
+            const ref = generateBookingReference();
+            document.getElementById('bookingReference').textContent = ref;
+            
+            // 2. إضافة حقل مخفي ل Formspree ليرسل رقم الحجز
+            const refInput = document.createElement('input');
+            refInput.type = 'hidden';
+            refInput.name = 'Booking_Reference';
+            refInput.value = ref;
+            bookingForm.appendChild(refInput);
+
+            // 3. منع الإرسال الافتراضي والانتقال إلى الخطوة 4 مباشرة للعرض
+            // (في الإعداد الحقيقي لـ Formspree، ستتم إعادة توجيهك)
+            e.preventDefault(); 
+            showStep(4);
+        });
+
+        // توليد حقول المسافرين ديناميكياً
+        function generatePassengerForms() {
+            const passengerCount = parseInt(document.getElementById('passengers').value);
+            const container = document.getElementById('passengerForms');
+            container.innerHTML = '';
+            
+            for (let i = 1; i <= passengerCount; i++) {
+                const isFirst = (i === 1);
+                const passengerForm = document.createElement('div');
+                passengerForm.className = 'passenger-form';
+                passengerForm.innerHTML = `
+                    <h3>المسافر ${i}</h3>
+                    <div class="form-group">
+                        <label for="passengerName${i}">الاسم الكامل:</label>
+                        <input type="text" id="passengerName${i}" name="Passenger_${i}_Name" ${isFirst ? 'required' : ''}>
+                    </div>
+                    <div class="form-group">
+                        <label for="passengerPassport${i}">رقم الجواز:</label>
+                        <input type="text" id="passengerPassport${i}" name="Passenger_${i}_Passport" ${isFirst ? 'required' : ''}>
+                    </div>
+                    <hr style="margin: 15px 0;">
+                `;
+                container.appendChild(passengerForm);
+            }
+        }
+        
+        // توليد رقم حجز عشوائي
+        function generateBookingReference() {
+            const prefix = 'YA'; // يرمز لليمامة
+            const year = new Date().getFullYear();
+            const randomNum = Math.floor(100000 + Math.random() * 900000);
+            return `${prefix}-${year}-${randomNum}`;
+        }
+        
+        // عرض رسالة خطأ
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+        }
+        
+        // إخفاء رسالة الخطأ
+        function hideError() {
+            errorMessage.style.display = 'none';
+        }
+        
+        // عرض خطوة معينة
+        function showStep(stepNumber) {
+            steps.forEach(step => {
+                step.classList.remove('active');
+            });
+            document.getElementById(`step${stepNumber}`).classList.add('active');
+            window.scrollTo(0, 0); // للرجوع للأعلى في المتصفح
+            hideError();
+        }
+        
+        // التهيئة
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحديث حقول التاريخ
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('departureDate').min = today;
+            document.getElementById('returnDate').min = today;
+            
+            // توليد حقول المسافرين عند التحميل وتغيير العدد
+            generatePassengerForms();
+            document.getElementById('passengers').addEventListener('change', generatePassengerForms);
+            
+            // التنقل بين الخطوات
+            document.getElementById('nextToStep2').addEventListener('click', function() {
+                // تحقق من صلاحية حقول الخطوة 1
+                if (document.getElementById('departure').value && 
+                    document.getElementById('destination').value && 
+                    document.getElementById('departureDate').value) {
+                    showStep(2);
+                } else {
+                    showError('يرجى ملء جميع حقول بيانات الرحلة المطلوبة');
+                }
+            });
+            
+            document.getElementById('backToStep1').addEventListener('click', () => showStep(1));
+            
+            document.getElementById('nextToStep3').addEventListener('click', () => {
+                // تحقق من صلاحية حقول الخطوة 2
+                if (document.getElementById('email').value && 
+                    document.getElementById('phone').value && 
+                    document.getElementById('passengerName1').value && 
+                    document.getElementById('passengerPassport1').value) {
+                    showStep(3);
+                } else {
+                    showError('يرجى ملء جميع معلومات الاتصال والمسافرين');
+                }
+            });
+            
+            document.getElementById('backToStep2').addEventListener('click', () => showStep(2));
+            
+            document.getElementById('newBooking').addEventListener('click', () => {
+                location.reload();
+            });
+        });
+    </script>
+</body>
+</html>
+            
